@@ -2,6 +2,8 @@
 
 # Chantlight 声人勿近
 
+**中文** | [English](README.en.md)
+
 > A macOS menu-bar app that lights up the edges of your screen while your microphone is in use, so people nearby know you are talking to your computer. No recording, no network, no microphone permission.
 
 **声人勿近**（谐音「生人勿近」，英文名 Chantlight，取自“咏唱中”）：麦克风开启时，屏幕四周出现游戏 HUD 风格的光效，顶部弹出一句提示语（比如"咏唱中 · 打断会反噬"），让路过的同事知道你正在语音，别打扰。
