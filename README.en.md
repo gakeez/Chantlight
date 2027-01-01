@@ -6,7 +6,7 @@
 
 A macOS menu-bar app that lights up the edges of your screen while your microphone is in use, and shows a short caption at the top (for example "Chanting · interrupt at your own risk"), so people walking by know you are talking to your computer and should not interrupt.
 
-![The Arcane theme](previews/arcane.png)
+![A tour of the eight themes](previews/demo.gif)
 
 > The interface follows your system language: Chinese on a Chinese system, English everywhere else. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice". A few decorative glyphs inside the cockpit and alert panels stay in Chinese as part of the look.
 
