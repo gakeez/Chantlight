@@ -131,6 +131,9 @@ struct Theme {
     var serif = false         // 提示语用压扁的特粗宋体（驾驶舱字幕卡的感觉）
     var hexEdge = false       // 屏幕边缘铺一圈蜂巢警示格
     var hexDense = false      // 蜂巢格里红色填充更密
+    var corner = ""           // 四角的旋转法阵："rune" 六芒星 / "alchemy" 炼成阵
+    var wavy = false          // 贴边细线画成波浪，像蠕动的墨迹
+    var brackets = true       // 四角的取景框
     var layout = "capsule"    // 提示语面板的排版：capsule / cockpit / title / council / alarm
 }
 
@@ -204,6 +207,82 @@ func makeThemes() -> [Theme] { [
             ? ["语音警报发令", "非常事态 · 请勿靠近", "全员一级战斗准备", "通话中 · 禁止接触"]
             : ["Voice alert issued", "Emergency · keep clear", "All hands · battle stations", "On a call · no contact"],
         hexEdge: true, hexDense: true, layout: "alarm"),
+
+    // —— 法术方向 ——
+    Theme(
+        id: "xian", name: L("修仙 · 符箓", "Cultivation · Talisman"),
+        primary: rgb(0xFFC83D), secondary: rgb(0xFF5A3C),
+        comet: true, sparkles: false, dash: nil, pulse: 2.6, sharpHUD: true,
+        tag: "TRIBULATION",
+        captions: isChinese
+            ? ["渡劫中 · 请勿靠近", "闭关中 · 勿扰", "正在结丹", "天雷将至 · 速退"]
+            : ["Tribulation · keep clear", "In seclusion · DND", "Forming my core", "Thunder incoming · stand back"],
+        brackets: false, layout: "talisman"),
+    Theme(
+        id: "scroll", name: L("学院 · 羊皮纸", "Academy · Parchment"),
+        primary: rgb(0xFFB454), secondary: rgb(0xFFE3A3),
+        comet: false, sparkles: true, dash: nil, pulse: 3.2, sharpHUD: false,
+        tag: "SPELLWORK",
+        captions: isChinese
+            ? ["正在施咒 · 请勿打扰", "魔杖已举起", "咒语念到一半", "魔药熬制中 · 勿碰"]
+            : ["Casting a spell · do not disturb", "Wand raised", "Mid-incantation", "Potion brewing · hands off"],
+        brackets: false, layout: "scroll"),
+    Theme(
+        id: "rune", name: L("法阵 · 符文", "Sigil · Runes"),
+        primary: rgb(0x2FE0B5), secondary: rgb(0xB9FFF0),
+        comet: false, sparkles: false, dash: [2, 9], pulse: 2.4, sharpHUD: false,
+        tag: "SIGIL",
+        captions: isChinese
+            ? ["法阵展开中 · 勿入", "符文充能中", "正在绘制法阵", "魔力回路接通"]
+            : ["Circle active · do not enter", "Runes charging", "Drawing the circle", "Mana circuit online"],
+        corner: "rune", brackets: false),
+    Theme(
+        id: "tarot", name: L("占星 · 塔罗", "Astro · Tarot"),
+        primary: rgb(0x4B5BFF), secondary: rgb(0xE9C46A),
+        comet: false, sparkles: true, dash: nil, pulse: 3.0, sharpHUD: true,
+        tag: "XVII · THE STAR",
+        captions: isChinese
+            ? ["正在占卜 · 水逆勿扰", "星象解读中", "抽牌中 · 别出声", "命运洗牌中"]
+            : ["Reading the stars · shh", "Mercury retrograde · DND", "Drawing a card", "Shuffling fate"],
+        brackets: false, layout: "tarot"),
+    Theme(
+        id: "eldritch", name: L("召唤 · 不可名状", "Summon · Eldritch"),
+        primary: rgb(0x7CFF6B), secondary: rgb(0xA45CFF),
+        comet: true, sparkles: false, dash: nil, pulse: 3.4, sharpHUD: true,
+        tag: "SANITY",
+        captions: isChinese
+            ? ["正在召唤 · 请勿直视", "SAN 值检定中", "低语接收中", "不可名状 · 勿扰"]
+            : ["Summoning · do not look", "Sanity check in progress", "Receiving whispers", "Unspeakable · DND"],
+        wavy: true),
+
+    // —— 游戏方向 ——
+    Theme(
+        id: "castbar", name: L("读条 · 网游施法", "Cast Bar · MMO"),
+        primary: rgb(0x3FA7FF), secondary: rgb(0xFFD15C),
+        comet: true, sparkles: false, dash: nil, pulse: 2.0, sharpHUD: true,
+        tag: "CASTING",
+        captions: isChinese
+            ? ["吟唱中 · 别打断", "读条中 · 勿扰", "蓝量消耗中", "引导法术中"]
+            : ["Casting · do not interrupt", "Cast bar running", "Burning mana", "Channeling"],
+        layout: "castbar"),
+    Theme(
+        id: "pixel", name: L("像素 · 勇者", "Pixel · Hero"),
+        primary: rgb(0xFFD83D), secondary: rgb(0x57E1FF),
+        comet: false, sparkles: false, dash: [14, 14], pulse: 1.6, sharpHUD: true,
+        tag: "TIME",
+        captions: isChinese
+            ? ["勇者正在咏唱……", "村民请勿搭话", "存档中 · 请勿关机", "遭遇战 · 稍后再聊"]
+            : ["Hero is chanting...", "NPCs, do not talk", "Saving · do not power off", "Random encounter · BRB"],
+        layout: "pixel"),
+    Theme(
+        id: "alchemy", name: L("炼金 · 炼成阵", "Alchemy · Circle"),
+        primary: rgb(0xE08A3C), secondary: rgb(0x46D6B0),
+        comet: true, sparkles: false, dash: nil, pulse: 2.8, sharpHUD: true,
+        tag: "TRANSMUTE",
+        captions: isChinese
+            ? ["炼成中 · 等价交换", "材料已投入", "贤者之石合成中", "蒸馏中 · 勿碰"]
+            : ["Transmuting · equal trade", "Ingredients are in", "Refining the stone", "Distilling · hands off"],
+        corner: "alchemy", brackets: false),
 ] }
 
 var themes = makeThemes()
@@ -233,6 +312,8 @@ final class GlowView: NSView {
     private var hudLayer: CALayer?
     private var hexFillLayer: CAShapeLayer?
     private var blinkLayers: [CALayer] = []
+    private var spinLayers: [CALayer] = []   // 慢慢旋转的图层（法阵、星标）
+    private var castFill: CALayer?           // 施法条的进度
     private var hudFit: CGFloat = 1 // 提示语太长时整体缩小，保证不超出屏幕
     private var eqBars: [CALayer] = []
     private var timerLayer: CATextLayer?
@@ -291,6 +372,8 @@ final class GlowView: NSView {
         root.sublayers = nil
         eqBars = []
         blinkLayers = []
+        spinLayers = []
+        castFill = nil
         timerLayer = nil
 
         // 1) 边缘光晕：单色、克制，由遮罩限制在屏幕四周
@@ -389,6 +472,10 @@ final class GlowView: NSView {
             line.lineWidth = lw
             line.lineDashPattern = dash
             line.path = CGPath(rect: bounds.insetBy(dx: lw / 2, dy: lw / 2), transform: nil)
+        } else if theme.wavy {
+            line.lineWidth = 3
+            line.lineJoin = .round
+            line.path = wavyBorder(bounds.insetBy(dx: 9, dy: 9), amplitude: 6, wavelength: 46)
         } else {
             line.lineWidth = 2
             line.path = CGPath(rect: bounds.insetBy(dx: 1, dy: 1), transform: nil)
@@ -425,8 +512,27 @@ final class GlowView: NSView {
         brackets.shadowRadius = 5
         brackets.shadowOpacity = 0.9
         brackets.shadowOffset = .zero
-        root.addSublayer(brackets)
-        bracketLayer = brackets
+        if theme.brackets {
+            root.addSublayer(brackets)
+            bracketLayer = brackets
+        } else {
+            bracketLayer = nil
+        }
+
+        // 4b) 四角的法阵：慢慢旋转，相邻两个方向相反
+        if !theme.corner.isEmpty {
+            let r: CGFloat = 78, margin: CGFloat = 30
+            let centers = [
+                CGPoint(x: margin + r, y: margin + r), CGPoint(x: w - margin - r, y: margin + r),
+                CGPoint(x: margin + r, y: h - topInset - margin - r), CGPoint(x: w - margin - r, y: h - topInset - margin - r),
+            ]
+            for center in centers {
+                let circle = magicCircle(radius: r, style: theme.corner, theme: theme)
+                circle.position = center
+                root.addSublayer(circle)
+                spinLayers.append(circle)
+            }
+        }
 
         // 5) 星屑：只在显示时发射
         if theme.sparkles && animating, let star = Self.starImage {
@@ -499,9 +605,27 @@ final class GlowView: NSView {
         return mask
     }
 
+    /// 新面板各自的计时字体和颜色
+    private func customTimerStyle() -> (NSFont, NSColor)? {
+        let s = appearanceConfig.captionScale
+        switch appearanceConfig.theme.layout {
+        case "talisman": return (NSFont(name: "DINCondensed-Bold", size: 26 * s) ?? helvetica(18 * s), rgb(0xB81D18))
+        case "scroll": return (helvetica(9.5 * s), rgb(0xF6E7C1))
+        case "tarot": return (NSFont(name: "TimesNewRomanPS-BoldMT", size: 17 * s) ?? helvetica(15 * s), rgb(0xE9C46A))
+        case "castbar": return (NSFont.monospacedDigitSystemFont(ofSize: 13 * s, weight: .bold), .white)
+        case "pixel": return (NSFont.monospacedSystemFont(ofSize: 15 * s, weight: .bold), .white)
+        default: return nil
+        }
+    }
+
     private func timerString() -> NSAttributedString {
         let s = appearanceConfig.captionScale
         let layout = appearanceConfig.theme.layout
+        if let (font, color) = customTimerStyle() {
+            return NSAttributedString(
+                string: String(format: "%02d:%02d", elapsed / 60, elapsed % 60),
+                attributes: [.font: font, .foregroundColor: color, .kern: 0.8 * s])
+        }
         if layout == "title" || layout == "council" || layout == "alarm" {
             let font: NSFont, color: NSColor
             switch layout {
@@ -943,12 +1067,435 @@ final class GlowView: NSView {
         return hud
     }
 
+    // MARK: 法术和游戏方向的面板
+
+    /// 波浪形的边线：沿矩形四边走一圈，用正弦往里外摆
+    private func wavyBorder(_ rect: CGRect, amplitude: CGFloat, wavelength: CGFloat) -> CGPath {
+        let path = CGMutablePath()
+        let corners = [
+            CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
+            CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY),
+        ]
+        var first = true
+        for i in 0..<4 {
+            let a = corners[i], b = corners[(i + 1) % 4]
+            let length = hypot(b.x - a.x, b.y - a.y)
+            // 每条边放整数个波，四个角正好落在零点上，接得上
+            let waves = max(1, (length / wavelength).rounded())
+            let ux = (b.x - a.x) / length, uy = (b.y - a.y) / length
+            let steps = Int(length / 4)
+            for step in 0..<steps {
+                let d = CGFloat(step) / CGFloat(steps) * length
+                let offset = amplitude * sin(d / length * waves * 2 * .pi)
+                let point = CGPoint(x: a.x + ux * d - uy * offset, y: a.y + uy * d + ux * offset)
+                if first { path.move(to: point); first = false } else { path.addLine(to: point) }
+            }
+        }
+        path.closeSubpath()
+        return path
+    }
+
+    /// 四角的法阵。rune：双环 + 刻度 + 六芒星；alchemy：双环 + 三角 + 内接圆 + 方框
+    private func magicCircle(radius r: CGFloat, style: String, theme: Theme) -> CAShapeLayer {
+        let shape = CAShapeLayer()
+        shape.bounds = CGRect(x: 0, y: 0, width: r * 2, height: r * 2)
+        let c = CGPoint(x: r, y: r)
+        let path = CGMutablePath()
+        func ring(_ radius: CGFloat) {
+            path.addEllipse(in: CGRect(x: c.x - radius, y: c.y - radius, width: radius * 2, height: radius * 2))
+        }
+        func polygon(_ sides: Int, _ radius: CGFloat, rotation: CGFloat = .pi / 2) {
+            for i in 0..<sides {
+                let angle = rotation + CGFloat(i) * 2 * .pi / CGFloat(sides)
+                let point = CGPoint(x: c.x + cos(angle) * radius, y: c.y + sin(angle) * radius)
+                if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
+            }
+            path.closeSubpath()
+        }
+        ring(r - 2)
+        ring(r * 0.82)
+        let ticks = style == "rune" ? 24 : 12
+        for i in 0..<ticks {
+            let angle = CGFloat(i) * 2 * .pi / CGFloat(ticks)
+            let inner = r * (i % 3 == 0 ? 0.84 : 0.9)
+            path.move(to: CGPoint(x: c.x + cos(angle) * inner, y: c.y + sin(angle) * inner))
+            path.addLine(to: CGPoint(x: c.x + cos(angle) * (r - 3), y: c.y + sin(angle) * (r - 3)))
+        }
+        if style == "rune" {
+            polygon(3, r * 0.8)
+            polygon(3, r * 0.8, rotation: -.pi / 2)
+            ring(r * 0.4)
+            ring(r * 0.12)
+        } else {
+            polygon(3, r * 0.8)
+            ring(r * 0.4)
+            polygon(4, r * 0.4, rotation: .pi / 4)
+            for i in 0..<3 {
+                let angle = .pi / 2 + CGFloat(i) * 2 * .pi / 3
+                let p = CGPoint(x: c.x + cos(angle) * r * 0.8, y: c.y + sin(angle) * r * 0.8)
+                path.addEllipse(in: CGRect(x: p.x - 7, y: p.y - 7, width: 14, height: 14))
+            }
+        }
+        shape.path = path
+        shape.fillColor = nil
+        // 用饱和的主色描线，浅色背景上才看得清
+        shape.strokeColor = (style == "rune" ? theme.primary : theme.secondary).cgColor
+        shape.lineWidth = 2.5
+        shape.opacity = 0.95
+        shape.shadowColor = theme.primary.cgColor
+        shape.shadowRadius = 8
+        shape.shadowOpacity = 1
+        shape.shadowOffset = .zero
+        return shape
+    }
+
+    /// 修仙 · 符箓：黄符纸、朱砂红字，左边一枚「敕」印
+    private func buildTalismanHUD(caption: String, theme: Theme) -> CALayer {
+        let s = appearanceConfig.captionScale
+        let red = rgb(0xB81D18), paper = rgb(0xF6D55C)
+        let height = (60 * s).rounded(), pad = 12 * s
+        let title = textLayer(minchoString(caption, 27 * s, red))
+        let squeeze: CGFloat = 0.84
+        let titleWidth = title.bounds.width * squeeze
+        let tag = smallCaps(theme.tag, red, 6.5, kern: 2.6)
+        let timer = textLayer(timerString())
+        timer.bounds.size.width += 6 * s
+        timerLayer = timer
+        let seal = 38 * s
+        let middle = max(titleWidth, tag.bounds.width)
+        let width = (pad + seal + 12 * s + middle + 14 * s + 1.5 * s + 12 * s + timer.bounds.width + pad).rounded()
+
+        let hud = CALayer()
+        hud.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        hud.backgroundColor = paper.cgColor
+        hud.borderWidth = max(2, 1.8 * s)
+        hud.borderColor = red.cgColor
+        hud.shadowColor = theme.primary.cgColor
+        hud.shadowRadius = 16 * s
+        hud.shadowOpacity = 0.95
+        hud.shadowOffset = .zero
+        hud.shadowPath = CGPath(rect: hud.bounds, transform: nil)
+        let frame = CALayer()
+        frame.frame = hud.bounds.insetBy(dx: 4.5 * s, dy: 4.5 * s)
+        frame.borderWidth = max(1, 0.7 * s)
+        frame.borderColor = red.withAlphaComponent(0.65).cgColor
+        hud.addSublayer(frame)
+
+        let stamp = CALayer()
+        stamp.frame = CGRect(x: pad, y: (height - seal) / 2, width: seal, height: seal)
+        stamp.backgroundColor = red.cgColor
+        stamp.cornerRadius = 3 * s
+        let glyph = textLayer(minchoString("敕", 25 * s, paper))
+        glyph.anchorPoint = CGPoint(x: 0.5, y: 0.5)
+        glyph.position = CGPoint(x: seal / 2 + s, y: seal / 2)
+        stamp.addSublayer(glyph)
+        hud.addSublayer(stamp)
+
+        var x = pad + seal + 12 * s
+        tag.position = CGPoint(x: x + s, y: height - tag.bounds.height - 9 * s)
+        title.anchorPoint = CGPoint(x: 0, y: 0.5)
+        title.position = CGPoint(x: x, y: height / 2 - 5 * s)
+        title.setAffineTransform(CGAffineTransform(scaleX: squeeze, y: 1.08))
+        hud.addSublayer(tag)
+        hud.addSublayer(title)
+        x += middle + 14 * s
+
+        let divider = CALayer()
+        divider.frame = CGRect(x: x, y: 10 * s, width: max(1.5, 1.5 * s), height: height - 20 * s)
+        divider.backgroundColor = red.cgColor
+        hud.addSublayer(divider)
+        x += divider.frame.width + 12 * s
+        timer.position = CGPoint(x: x, y: (height - timer.bounds.height) / 2 - s)
+        hud.addSublayer(timer)
+        return hud
+    }
+
+    /// 学院 · 羊皮纸：两头带卷轴的羊皮卷，墨色手写体，右边一枚蜡封里是计时
+    private func buildScrollHUD(caption: String, theme: Theme) -> CALayer {
+        let s = appearanceConfig.captionScale
+        let ink = rgb(0x3A2212), paper = rgb(0xEBD8AA), wood = rgb(0xA97B3F), wax = rgb(0x9E1B1B)
+        let height = (58 * s).rounded(), rollWidth = 15 * s, pad = 16 * s
+
+        let kai = NSFont(name: "STKaitiSC-Black", size: 27 * s) ?? NSFont(name: "STKaitiSC-Bold", size: 27 * s) ?? mincho(25 * s)
+        let string = NSMutableAttributedString(string: caption, attributes: [.font: kai, .foregroundColor: ink])
+        if let latin = NSFont(name: "Baskerville-BoldItalic", size: 27 * s) {
+            let text = caption as NSString
+            for i in 0..<text.length where text.character(at: i) < 0x80 && text.character(at: i) != 0x20 {
+                string.addAttribute(.font, value: latin, range: NSRange(location: i, length: 1))
+            }
+        }
+        let title = textLayer(string)
+        let tag = smallCaps(theme.tag, ink.withAlphaComponent(0.6), 6, kern: 3)
+        let timer = textLayer(timerString())
+        timerLayer = timer
+        let seal = 40 * s
+        let middle = max(title.bounds.width, tag.bounds.width)
+        let width = (rollWidth + pad + middle + 14 * s + seal + pad + rollWidth).rounded()
+
+        let hud = CALayer()
+        hud.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        hud.shadowColor = theme.primary.cgColor
+        hud.shadowRadius = 16 * s
+        hud.shadowOpacity = 0.9
+        hud.shadowOffset = .zero
+
+        let sheet = CAGradientLayer()
+        sheet.frame = CGRect(x: rollWidth / 2, y: 4 * s, width: width - rollWidth, height: height - 8 * s)
+        sheet.colors = [rgb(0xDCC48F).cgColor, paper.cgColor, paper.cgColor, rgb(0xDCC48F).cgColor]
+        sheet.locations = [0, 0.18, 0.82, 1]
+        sheet.borderWidth = max(1, 0.8 * s)
+        sheet.borderColor = ink.withAlphaComponent(0.35).cgColor
+        hud.addSublayer(sheet)
+        for x in [0, width - rollWidth] {
+            let roll = CAGradientLayer()
+            roll.frame = CGRect(x: x, y: 0, width: rollWidth, height: height)
+            roll.startPoint = CGPoint(x: 0, y: 0.5)
+            roll.endPoint = CGPoint(x: 1, y: 0.5)
+            roll.colors = [rgb(0x7A5526).cgColor, wood.cgColor, rgb(0xD9B36C).cgColor, wood.cgColor, rgb(0x7A5526).cgColor]
+            roll.cornerRadius = rollWidth / 2
+            roll.borderWidth = max(1, 0.8 * s)
+            roll.borderColor = ink.withAlphaComponent(0.55).cgColor
+            hud.addSublayer(roll)
+        }
+
+        var x = rollWidth + pad
+        tag.position = CGPoint(x: x + s, y: height - tag.bounds.height - 9 * s)
+        title.position = CGPoint(x: x, y: (height - title.bounds.height) / 2 - 4 * s)
+        hud.addSublayer(tag)
+        hud.addSublayer(title)
+        x += middle + 14 * s
+
+        let sealLayer = CALayer()
+        sealLayer.frame = CGRect(x: x, y: (height - seal) / 2, width: seal, height: seal)
+        sealLayer.cornerRadius = seal / 2
+        sealLayer.backgroundColor = wax.cgColor
+        sealLayer.borderWidth = max(2, 2 * s)
+        sealLayer.borderColor = rgb(0x6E0F0F).cgColor
+        let ring = CALayer()
+        ring.frame = sealLayer.bounds.insetBy(dx: 4.5 * s, dy: 4.5 * s)
+        ring.cornerRadius = ring.bounds.width / 2
+        ring.borderWidth = max(1, 0.8 * s)
+        ring.borderColor = rgb(0xF6E7C1, 0.55).cgColor
+        sealLayer.addSublayer(ring)
+        timer.position = CGPoint(x: (seal - timer.bounds.width) / 2 + s, y: (seal - timer.bounds.height) / 2)
+        sealLayer.addSublayer(timer)
+        hud.addSublayer(sealLayer)
+        return hud
+    }
+
+    /// 占星 · 塔罗：深蓝底、金色双线框的牌面，左边一颗慢慢转的星
+    private func buildTarotHUD(caption: String, theme: Theme) -> CALayer {
+        let s = appearanceConfig.captionScale
+        let gold = rgb(0xE9C46A), navy = rgb(0x0C1136, 0.95)
+        let height = (60 * s).rounded(), pad = 18 * s
+        let title = textLayer(minchoString(caption, 26 * s, gold))
+        let squeeze: CGFloat = 0.88
+        let titleWidth = title.bounds.width * squeeze
+        let tag = smallCaps(theme.tag, gold.withAlphaComponent(0.85), 6.5, kern: 3)
+        let timer = textLayer(timerString())
+        timer.bounds.size.width += 4 * s
+        timerLayer = timer
+        let star = textLayer(NSAttributedString(string: "✦", attributes: [
+            .font: NSFont.systemFont(ofSize: 24 * s, weight: .bold), .foregroundColor: gold,
+        ]))
+        let middle = max(titleWidth, tag.bounds.width)
+        let width = (pad + star.bounds.width + 12 * s + middle + 14 * s + 1 + 12 * s + timer.bounds.width + pad).rounded()
+
+        let hud = CALayer()
+        hud.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        hud.backgroundColor = navy.cgColor
+        hud.cornerRadius = 7 * s
+        hud.borderWidth = max(1.5, 1.6 * s)
+        hud.borderColor = gold.cgColor
+        hud.shadowColor = theme.primary.cgColor
+        hud.shadowRadius = 18 * s
+        hud.shadowOpacity = 1
+        hud.shadowOffset = .zero
+        hud.shadowPath = CGPath(roundedRect: hud.bounds, cornerWidth: 7 * s, cornerHeight: 7 * s, transform: nil)
+        let frame = CALayer()
+        frame.frame = hud.bounds.insetBy(dx: 5 * s, dy: 5 * s)
+        frame.cornerRadius = 3.5 * s
+        frame.borderWidth = max(1, 0.7 * s)
+        frame.borderColor = gold.withAlphaComponent(0.55).cgColor
+        hud.addSublayer(frame)
+
+        var x = pad
+        star.anchorPoint = CGPoint(x: 0.5, y: 0.5)
+        star.position = CGPoint(x: x + star.bounds.width / 2, y: height / 2)
+        hud.addSublayer(star)
+        spinLayers.append(star)
+        x += star.bounds.width + 12 * s
+        tag.position = CGPoint(x: x + s, y: height - tag.bounds.height - 10 * s)
+        title.anchorPoint = CGPoint(x: 0, y: 0.5)
+        title.position = CGPoint(x: x, y: height / 2 - 5 * s)
+        title.setAffineTransform(CGAffineTransform(scaleX: squeeze, y: 1.06))
+        hud.addSublayer(tag)
+        hud.addSublayer(title)
+        x += middle + 14 * s
+        let divider = CALayer()
+        divider.frame = CGRect(x: x, y: 13 * s, width: 1, height: height - 26 * s)
+        divider.backgroundColor = gold.withAlphaComponent(0.6).cgColor
+        hud.addSublayer(divider)
+        x += 1 + 12 * s
+        timer.position = CGPoint(x: x, y: (height - timer.bounds.height) / 2)
+        hud.addSublayer(timer)
+        return hud
+    }
+
+    /// 读条 · 网游施法：左边技能图标，右边一根会走的施法条，提示语压在条上
+    private func buildCastBarHUD(caption: String, theme: Theme) -> CALayer {
+        let s = appearanceConfig.captionScale
+        let blue = theme.primary, gold = theme.secondary
+        let height = (52 * s).rounded(), icon = 40 * s, pad = 6 * s, barHeight = 30 * s
+
+        let title = textLayer(NSAttributedString(string: caption, attributes: [
+            .font: NSFont.systemFont(ofSize: 18 * s, weight: .heavy), .foregroundColor: NSColor.white, .kern: 0.6 * s,
+        ]))
+        title.shadowColor = NSColor.black.cgColor
+        title.shadowRadius = 2 * s
+        title.shadowOpacity = 1
+        title.shadowOffset = CGSize(width: 0, height: -s)
+        let timer = textLayer(timerString())
+        timerLayer = timer
+        let barWidth = max(title.bounds.width + timer.bounds.width + 64 * s, 300 * s)
+        let width = (pad + icon + 8 * s + barWidth + pad + 5 * s).rounded()
+
+        let hud = CALayer()
+        hud.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        hud.backgroundColor = NSColor(srgbRed: 0.03, green: 0.04, blue: 0.08, alpha: 0.9).cgColor
+        hud.cornerRadius = 6 * s
+        hud.borderWidth = max(1.5, 1.5 * s)
+        hud.borderColor = gold.cgColor
+        hud.shadowColor = blue.cgColor
+        hud.shadowRadius = 16 * s
+        hud.shadowOpacity = 0.95
+        hud.shadowOffset = .zero
+        hud.shadowPath = CGPath(roundedRect: hud.bounds, cornerWidth: 6 * s, cornerHeight: 6 * s, transform: nil)
+
+        // 技能图标：小方块里几根音波条
+        let slot = CALayer()
+        slot.frame = CGRect(x: pad, y: (height - icon) / 2, width: icon, height: icon)
+        slot.backgroundColor = rgb(0x10233F).cgColor
+        slot.cornerRadius = 4 * s
+        slot.borderWidth = max(1, 1.2 * s)
+        slot.borderColor = gold.cgColor
+        let rest: [CGFloat] = [0.5, 0.9, 0.65, 1.0]
+        let barW = 3.5 * s, gap = 3 * s
+        let total = CGFloat(rest.count) * barW + CGFloat(rest.count - 1) * gap
+        for (i, value) in rest.enumerated() {
+            let bar = CALayer()
+            bar.bounds = CGRect(x: 0, y: 0, width: barW, height: 20 * s)
+            bar.position = CGPoint(x: (icon - total) / 2 + barW / 2 + CGFloat(i) * (barW + gap), y: icon / 2)
+            bar.cornerRadius = barW / 2
+            bar.backgroundColor = gold.cgColor
+            bar.transform = CATransform3DMakeScale(1, value, 1)
+            slot.addSublayer(bar)
+            eqBars.append(bar)
+        }
+        hud.addSublayer(slot)
+
+        // 施法条
+        let track = CALayer()
+        track.frame = CGRect(x: pad + icon + 8 * s, y: (height - barHeight) / 2, width: barWidth, height: barHeight)
+        track.backgroundColor = rgb(0x0A1424).cgColor
+        track.cornerRadius = 3 * s
+        track.borderWidth = max(1, 0.8 * s)
+        track.borderColor = NSColor(white: 1, alpha: 0.28).cgColor
+        track.masksToBounds = true
+        let fill = CAGradientLayer()
+        fill.anchorPoint = CGPoint(x: 0, y: 0.5)
+        fill.bounds = CGRect(x: 0, y: 0, width: barWidth, height: barHeight)
+        fill.position = CGPoint(x: 0, y: barHeight / 2)
+        fill.startPoint = CGPoint(x: 0, y: 0.5)
+        fill.endPoint = CGPoint(x: 1, y: 0.5)
+        let deep = blue.blended(withFraction: 0.45, of: .black) ?? blue
+        let bright = blue.blended(withFraction: 0.6, of: .white) ?? blue
+        fill.colors = [deep.cgColor, blue.cgColor, bright.cgColor]
+        fill.locations = [0, 0.8, 1]
+        fill.transform = CATransform3DMakeScale(0.64, 1, 1)
+        track.addSublayer(fill)
+        castFill = fill
+        let gloss = CALayer()
+        gloss.frame = CGRect(x: 0, y: barHeight * 0.55, width: barWidth, height: barHeight * 0.45)
+        gloss.backgroundColor = NSColor(white: 1, alpha: 0.12).cgColor
+        track.addSublayer(gloss)
+        title.position = CGPoint(x: 12 * s, y: (barHeight - title.bounds.height) / 2)
+        timer.position = CGPoint(x: barWidth - timer.bounds.width - 10 * s, y: (barHeight - timer.bounds.height) / 2)
+        track.addSublayer(title)
+        track.addSublayer(timer)
+        hud.addSublayer(track)
+        return hud
+    }
+
+    /// 像素 · 勇者：老式 RPG 对话框，黑底白色双线框，右下角闪烁的 ▼
+    private func buildPixelHUD(caption: String, theme: Theme) -> CALayer {
+        let s = appearanceConfig.captionScale
+        let height = (60 * s).rounded(), pad = 18 * s
+        let mono = NSFont.monospacedSystemFont(ofSize: 20 * s, weight: .bold)
+        let title = textLayer(NSAttributedString(string: caption, attributes: [
+            .font: mono, .foregroundColor: NSColor.white, .kern: 1.2 * s,
+        ]))
+        let cursor = textLayer(NSAttributedString(string: "▶", attributes: [
+            .font: NSFont.systemFont(ofSize: 13 * s, weight: .bold), .foregroundColor: theme.primary,
+        ]))
+        let tag = textLayer(NSAttributedString(string: theme.tag, attributes: [
+            .font: NSFont.monospacedSystemFont(ofSize: 9 * s, weight: .bold), .foregroundColor: theme.secondary, .kern: 2 * s,
+        ]))
+        let timer = textLayer(timerString())
+        timerLayer = timer
+        let more = textLayer(NSAttributedString(string: "▼", attributes: [
+            .font: NSFont.systemFont(ofSize: 9 * s, weight: .bold), .foregroundColor: NSColor.white,
+        ]))
+        let right = max(tag.bounds.width, timer.bounds.width)
+        let width = (pad + cursor.bounds.width + 9 * s + title.bounds.width + 22 * s + right + pad + 6 * s).rounded()
+
+        let hud = CALayer()
+        hud.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+        hud.backgroundColor = NSColor.black.cgColor
+        hud.borderWidth = max(3, 3 * s)
+        hud.borderColor = NSColor.white.cgColor
+        hud.shadowColor = theme.primary.cgColor
+        hud.shadowRadius = 14 * s
+        hud.shadowOpacity = 0.9
+        hud.shadowOffset = .zero
+        hud.shadowPath = CGPath(rect: hud.bounds, transform: nil)
+        let frame = CALayer()
+        frame.frame = hud.bounds.insetBy(dx: 6 * s, dy: 6 * s)
+        frame.borderWidth = max(1, 1.2 * s)
+        frame.borderColor = NSColor.white.cgColor
+        hud.addSublayer(frame)
+
+        var x = pad
+        cursor.position = CGPoint(x: x, y: (height - cursor.bounds.height) / 2)
+        hud.addSublayer(cursor)
+        x += cursor.bounds.width + 9 * s
+        title.position = CGPoint(x: x, y: (height - title.bounds.height) / 2)
+        hud.addSublayer(title)
+        x += title.bounds.width + 22 * s
+        let stack = tag.bounds.height + timer.bounds.height - s
+        let y0 = (height - stack) / 2
+        timer.position = CGPoint(x: x, y: y0)
+        tag.position = CGPoint(x: x, y: y0 + timer.bounds.height - s)
+        hud.addSublayer(timer)
+        hud.addSublayer(tag)
+        more.position = CGPoint(x: width - pad - more.bounds.width + 6 * s, y: 8.5 * s)
+        hud.addSublayer(more)
+        blinkLayers.append(more)
+        return hud
+    }
+
+
     private func buildHUD(caption: String, theme: Theme) -> CALayer {
         switch theme.layout {
         case "cockpit": return buildCockpitHUD(caption: caption, theme: theme)
         case "title": return buildTitleHUD(caption: caption, theme: theme)
         case "council": return buildCouncilHUD(caption: caption, theme: theme)
         case "alarm": return buildAlarmHUD(caption: caption, theme: theme)
+        case "talisman": return buildTalismanHUD(caption: caption, theme: theme)
+        case "scroll": return buildScrollHUD(caption: caption, theme: theme)
+        case "tarot": return buildTarotHUD(caption: caption, theme: theme)
+        case "castbar": return buildCastBarHUD(caption: caption, theme: theme)
+        case "pixel": return buildPixelHUD(caption: caption, theme: theme)
         default: break
         }
         let s = appearanceConfig.captionScale // 所有尺寸按同一比例放大
@@ -1085,6 +1632,12 @@ final class GlowView: NSView {
         }
         hexFillLayer?.add(loop("opacity", from: 1, to: 0.15, duration: theme.pulse / 2, autoreverses: true), forKey: "alert")
         bracketLayer?.add(loop("opacity", from: 1, to: 0.5, duration: theme.pulse / 2, autoreverses: true), forKey: "blink")
+        for (i, layer) in spinLayers.enumerated() {
+            let direction: Double = i % 2 == 0 ? 1 : -1
+            layer.add(loop("transform.rotation.z", from: 0, to: direction * 2 * Double.pi, duration: 22, autoreverses: false, ease: false), forKey: "spin")
+        }
+        // 施法条：3 秒读满一次，循环
+        castFill?.add(loop("transform.scale.x", from: 0.02, to: 1, duration: 3, autoreverses: false, ease: false), forKey: "cast")
         let durations = [0.42, 0.31, 0.5, 0.36, 0.45]
         for (i, bar) in eqBars.enumerated() {
             bar.add(loop("transform.scale.y", from: 0.22, to: 1.0, duration: durations[i % durations.count], autoreverses: true), forKey: "eq")
@@ -1390,15 +1943,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let randomCaption = item(L("随机（跟随主题）", "Random (Follow Theme)"), #selector(pickRandomCaption))
         randomCaption.state = captionMode == "random" ? .on : .off
         captionMenu.addItem(randomCaption)
+        captionMenu.addItem(.separator())
+        // 每个主题一个子菜单；选了哪个主题下的句子，主题也跟着切过去
         for theme in themes {
-            captionMenu.addItem(.separator())
-            captionMenu.addItem(header(theme.name))
+            let sub = NSMenu()
+            var holdsCurrent = false
             for caption in theme.captions {
                 let entry = item(caption, #selector(pickCaption(_:)))
                 entry.representedObject = caption
-                entry.state = captionMode == "fixed" && captionText == caption ? .on : .off
-                captionMenu.addItem(entry)
+                let current = captionMode == "fixed" && captionText == caption
+                entry.state = current ? .on : .off
+                holdsCurrent = holdsCurrent || current
+                sub.addItem(entry)
             }
+            let parent = submenu(theme.name, sub)
+            parent.state = holdsCurrent ? .on : .off
+            captionMenu.addItem(parent)
         }
         captionMenu.addItem(.separator())
         let isCustom = captionMode == "fixed" && !themes.contains { $0.captions.contains(captionText) }

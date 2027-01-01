@@ -6,7 +6,7 @@
 
 A macOS menu-bar app that lights up the edges of your screen while your microphone is in use, and shows a short caption at the top (for example "Chanting · interrupt at your own risk"), so people walking by know you are talking to your computer and should not interrupt.
 
-[![A tour of the eight themes. Click to watch the full video](previews/demo-en.gif)](https://x.com/gakeez1/status/2138852302777966930)
+[![A tour of the themes. Click to watch the full video](previews/demo-en.gif)](https://x.com/gakeez1/status/2138852302777966930)
 
 ▶ [Watch the full demo video (50 s, in Chinese)](https://x.com/gakeez1/status/2138852302777966930)
 
@@ -22,12 +22,12 @@ More and more people talk to AI assistants instead of typing. In an open office 
 - Fully automatic: the glow appears when the mic opens and disappears when it closes. You can also dismiss the current session from the menu bar.
 - The glow and the caption stay at the screen edges and let clicks pass through, so they do not get in the way.
 - Triggered by any app that uses the microphone (dictation, meetings, calls).
-- Eight themes, and captions you can customise.
+- Sixteen themes across four styles (neon, terminal warnings, spellcraft, games), and captions you can customise.
 - Requires macOS 14 or later. Runs on both Apple silicon and Intel Macs.
 
 ## Themes
 
-![All eight themes](previews/themes-en.png)
+![All sixteen themes](previews/themes-en.png)
 
 Each picture has a dark left half and a light right half, to show how the glow looks over both kinds of screen content.
 
@@ -41,8 +41,16 @@ Each picture has a dark left half and a light right half, to show how the glow l
 | Title Card · Mono | Black + white | Black card with heavy white serif type, small line top left and large line bottom right | On voice · do not disturb, Showdown · at the mic |
 | Council · Three Votes | Amber + neon green | The motion on the left, three machines in the middle each showing their vote; the one still undecided blinks | Voice in session, Consulting the oracle |
 | Red Alert · Hive | Alarm red + black | Dense red honeycomb border; black type inside a stretched red hexagon with blinking side badges | Voice alert issued, Emergency · keep clear |
+| Cultivation · Talisman | Talisman yellow + cinnabar red | Golden streaks; the caption is a paper talisman with a red seal on the left | Tribulation · keep clear, In seclusion · DND |
+| Academy · Parchment | Candlelight orange + parchment | Sparkles; a parchment scroll with wooden rollers, ink lettering, and the timer inside a wax seal | Casting a spell · do not disturb, Mid-incantation |
+| Sigil · Runes | Teal | A slowly rotating hexagram circle in each corner, with a scrolling dotted border | Circle active · do not enter, Runes charging |
+| Astro · Tarot | Night blue + gold | Sparkles; a navy card with a gold double frame and a slowly turning star | Reading the stars · shh, Drawing a card |
+| Summon · Eldritch | Neon green + dark violet | A wavy border with streaks, like creeping ink | Summoning · do not look, Sanity check in progress |
+| Cast Bar · MMO | Spell blue + gold | A skill icon on the left and a looping cast bar on the right, with the caption on the bar | Casting · do not interrupt, Burning mana |
+| Pixel · Hero | Black + white + yellow | Scrolling blocky dashes; an old-school RPG dialogue box in monospace type with a blinking ▼ | Hero is chanting..., NPCs, do not talk |
+| Alchemy · Circle | Copper + teal | Streaks; a slowly rotating transmutation circle in each corner | Transmuting · equal trade, Ingredients are in |
 
-Static previews of each theme are in the `previews/` folder.
+Single-image previews of the first eight themes are in the `previews/` folder.
 
 ## Install
 
@@ -73,7 +81,7 @@ The result is `build/Chantlight.app`, together with `build/Chantlight.zip`.
 
 ![Menu-bar icon states](previews/logo-menubar.png)
 
-From left to right: idle, detection paused, and the icon while the glow is on in each of the eight themes. While the glow is on, the icon becomes a solid badge in the current theme colour.
+From left to right: idle, detection paused, and the icon while the glow is on (shown in the colours of the first eight themes). While the glow is on, the icon becomes a solid badge in the current theme colour.
 
 ## Menu options
 
@@ -81,7 +89,7 @@ From left to right: idle, detection paused, and the icon while the glow is on in
 | --- | --- |
 | Dismiss Now | Shown only while the glow is on. Turns off this session only; the next one triggers as usual |
 | Preview (5 s) | Shows the current look |
-| Theme | Pick one of the eight themes, or a random one per session |
+| Theme | Pick one of the sixteen themes, or a random one per session |
 | Caption | Random from the theme, a fixed one, your own text, or none. Picking a caption from a theme also switches to that theme |
 | Caption Position | Top of the screen (below the menu bar) or bottom (above the Dock) |
 | Caption Size | Standard / Large / Extra large (default) / Huge. Pick a larger one for longer viewing distances |
