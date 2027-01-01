@@ -6,7 +6,9 @@
 
 A macOS menu-bar app that lights up the edges of your screen while your microphone is in use, and shows a short caption at the top (for example "Chanting · interrupt at your own risk"), so people walking by know you are talking to your computer and should not interrupt.
 
-![A tour of the eight themes](previews/demo.gif)
+[![A tour of the eight themes. Click to watch the full video](previews/demo.gif)](https://x.com/gakeez1/status/2138852302777966930)
+
+▶ [Watch the full demo video (50 s, in Chinese)](https://x.com/gakeez1/status/2138852302777966930)
 
 > The interface follows your system language: Chinese on a Chinese system, English everywhere else. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice". A few decorative glyphs inside the cockpit and alert panels stay in Chinese as part of the look.
 
