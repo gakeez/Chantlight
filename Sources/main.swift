@@ -17,7 +17,7 @@ struct MicUser {
         // 命令行程序没有 bundle ID，退回到进程名
         var name = [CChar](repeating: 0, count: 256)
         if proc_name(pid, &name, UInt32(name.count)) > 0 { return String(cString: name) }
-        return "进程 \(pid)"
+        return L("进程 \(pid)", "Process \(pid)")
     }
 }
 
@@ -99,6 +99,17 @@ func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
         alpha: alpha)
 }
 
+/// 界面语言：系统首选语言是中文就用中文，否则用英文。可以用 --lang zh / --lang en 强制指定（调试用）。
+let isChinese: Bool = {
+    if let i = CommandLine.arguments.firstIndex(of: "--lang"), CommandLine.arguments.count > i + 1 {
+        return CommandLine.arguments[i + 1].hasPrefix("zh")
+    }
+    return (Locale.preferredLanguages.first ?? "zh").hasPrefix("zh")
+}()
+
+/// 按界面语言二选一
+func L(_ zh: String, _ en: String) -> String { isChinese ? zh : en }
+
 struct Theme {
     let id: String
     let name: String
@@ -119,56 +130,72 @@ struct Theme {
 
 let themes: [Theme] = [
     Theme(
-        id: "arcane", name: "咏唱 · 紫电",
+        id: "arcane", name: L("咏唱 · 紫电", "Arcane · Violet"),
         primary: rgb(0x8B5CFF), secondary: rgb(0x3DF5FF),
         comet: true, sparkles: false, dash: nil, pulse: 2.2, sharpHUD: false,
         tag: "CASTING",
-        captions: ["咏唱中 · 打断会反噬", "正在与神沟通", "结界展开中", "意念传输中"]),
+        captions: isChinese
+            ? ["咏唱中 · 打断会反噬", "正在与神沟通", "结界展开中", "意念传输中"]
+            : ["Chanting · do not interrupt", "Talking to the gods", "Barrier up", "Casting in progress"]),
     Theme(
-        id: "wish", name: "许愿 · 出金",
+        id: "wish", name: L("许愿 · 出金", "Wish · Gold"),
         primary: rgb(0xFFC94D), secondary: rgb(0xFFF1C9),
         comet: true, sparkles: true, dash: nil, pulse: 2.6, sharpHUD: false,
         tag: "WISHING",
-        captions: ["正在许愿", "抽卡中 · 说话会歪", "正在召唤神龙", "赛博上香中"]),
+        captions: isChinese
+            ? ["正在许愿", "抽卡中 · 说话会歪", "正在召唤神龙", "赛博上香中"]
+            : ["Making a wish", "Rolling gacha · shh", "Summoning the dragon", "Lighting cyber incense"]),
     Theme(
-        id: "cyber", name: "赛博 · 酸绿",
+        id: "cyber", name: L("赛博 · 酸绿", "Cyber · Acid"),
         primary: rgb(0xC8FF2E), secondary: rgb(0xFF3D9A),
         comet: true, sparkles: false, dash: [4, 9], pulse: 1.8, sharpHUD: true,
         tag: "LINK//ON",
-        captions: ["神经连接中", "正在与赛博菩萨连线", "脑机同步中 · 勿扰", "人机对线中"]),
+        captions: isChinese
+            ? ["神经连接中", "正在与赛博菩萨连线", "脑机同步中 · 勿扰", "人机对线中"]
+            : ["Neural link active", "Dialing the cyber oracle", "Brain sync · DND", "Human vs machine"]),
     Theme(
-        id: "boss", name: "BOSS 战 · 警戒红",
+        id: "boss", name: L("BOSS 战 · 警戒红", "Boss Fight · Red"),
         primary: rgb(0xFF3B4E), secondary: rgb(0xFFE14D),
         comet: false, sparkles: false, dash: [30, 18], pulse: 0.9, sharpHUD: true,
         tag: "WARNING",
-        captions: ["BOSS 战中 · 请勿组队", "技能读条中", "副本进行中 · 稍后回城", "正在放大招"]),
+        captions: isChinese
+            ? ["BOSS 战中 · 请勿组队", "技能读条中", "副本进行中 · 稍后回城", "正在放大招"]
+            : ["Boss fight · no invites", "Cast bar loading", "In a raid · BRB", "Ultimate charging"]),
     Theme(
-        id: "plug", name: "出击 · 驾驶舱",
+        id: "plug", name: L("出击 · 驾驶舱", "Cockpit · Launch"),
         primary: rgb(0xFF7A00), secondary: rgb(0x52FF8F),
         comet: false, sparkles: false, dash: nil, pulse: 1.4, sharpHUD: true,
         tag: "ACTIVE TIME",
-        captions: ["同步率 400%", "出击准备完毕", "神经连接中 · 勿扰", "暴走中 · 请勿靠近"],
+        captions: isChinese
+            ? ["同步率 400%", "出击准备完毕", "神经连接中 · 勿扰", "暴走中 · 请勿靠近"]
+            : ["Sync rate 400%", "Ready to launch", "Neural link · DND", "Berserk · keep clear"],
         serif: true, hexEdge: true, layout: "cockpit"),
     Theme(
-        id: "title", name: "标题卡 · 黑底白字",
+        id: "title", name: L("标题卡 · 黑底白字", "Title Card · Mono"),
         primary: rgb(0xF4F4F4), secondary: rgb(0xFF1F3D),
         comet: false, sparkles: false, dash: nil, pulse: 3.0, sharpHUD: true,
         tag: "EPISODE",
-        captions: ["语音中 · 请勿打扰", "此刻 · 无法回应", "决战 · 麦克风前", "沉默 · 亦是回答"],
+        captions: isChinese
+            ? ["语音中 · 请勿打扰", "此刻 · 无法回应", "决战 · 麦克风前", "沉默 · 亦是回答"]
+            : ["On voice · do not disturb", "Now · cannot respond", "Showdown · at the mic", "Silence · is an answer"],
         layout: "title"),
     Theme(
-        id: "council", name: "合议 · 三机表决",
+        id: "council", name: L("合议 · 三机表决", "Council · Three Votes"),
         primary: rgb(0xFFA31A), secondary: rgb(0x52FF8F),
         comet: false, sparkles: false, dash: nil, pulse: 1.8, sharpHUD: true,
         tag: "TIME",
-        captions: ["语音审议中", "三机合议中 · 勿扰", "提案表决中", "正在征求神谕"],
+        captions: isChinese
+            ? ["语音审议中", "三机合议中 · 勿扰", "提案表决中", "正在征求神谕"]
+            : ["Voice in session", "Council sitting · DND", "Motion to a vote", "Consulting the oracle"],
         layout: "council"),
     Theme(
-        id: "alarm", name: "警报 · 红色蜂巢",
+        id: "alarm", name: L("警报 · 红色蜂巢", "Red Alert · Hive"),
         primary: rgb(0xFF1F3D), secondary: rgb(0xFF7A00),
         comet: false, sparkles: false, dash: nil, pulse: 1.0, sharpHUD: true,
         tag: "EMERGENCY",
-        captions: ["语音警报发令", "非常事态 · 请勿靠近", "全员一级战斗准备", "通话中 · 禁止接触"],
+        captions: isChinese
+            ? ["语音警报发令", "非常事态 · 请勿靠近", "全员一级战斗准备", "通话中 · 禁止接触"]
+            : ["Voice alert issued", "Emergency · keep clear", "All hands · battle stations", "On a call · no contact"],
         hexEdge: true, hexDense: true, layout: "alarm"),
 ]
 
@@ -711,7 +738,7 @@ final class GlowView: NSView {
         let s = appearanceConfig.captionScale
         let pad = 13 * s
         let parts = caption.components(separatedBy: " · ")
-        let first = parts.count > 1 ? parts[0] : "语音"
+        let first = parts.count > 1 ? parts[0] : L("语音", "Voice")
         let second = parts.count > 1 ? parts[1...].joined(separator: " · ") : caption
 
         let small = textLayer(minchoString(first, 22 * s, .white))
@@ -799,9 +826,9 @@ final class GlowView: NSView {
 
         // 三台机器
         let nodes: [(name: String, verdict: String, color: NSColor, pending: Bool)] = [
-            ("OPUS·1", "可决", green, false),
-            ("SONNET·2", "可决", green, false),
-            ("HAIKU·3", "审议", orange, true),
+            ("OPUS·1", L("可决", "AYE"), green, false),
+            ("SONNET·2", L("可决", "AYE"), green, false),
+            ("HAIKU·3", L("审议", "TBD"), orange, true),
         ]
         let boxWidth = 46 * s
         for node in nodes {
@@ -1195,11 +1222,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let forcePreview = CommandLine.arguments.contains("--preview")
 
     private let intensities: [(title: String, thickness: CGFloat)] = [
-        ("柔和", 26), ("标准", 44), ("醒目", 72),
+        (L("柔和", "Soft"), 26), (L("标准", "Standard"), 44), (L("醒目", "Bold"), 72),
     ]
     private let holdOptions: [Int] = [0, 3, 10, 20, 30, 60]
     private let captionSizes: [(title: String, scale: CGFloat)] = [
-        ("标准", 1.0), ("大", 1.5), ("特大", 2.0), ("巨大", 2.6),
+        (L("标准", "Standard"), 1.0), (L("大", "Large"), 1.5), (L("特大", "Extra large"), 2.0), (L("巨大", "Huge"), 2.6),
     ]
 
     private var intensityIndex: Int {
@@ -1304,7 +1331,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if key != iconKey {
             iconKey = key
             let image = Logo.menuBar(state, color: sessionTheme.primary)
-            image.accessibilityDescription = "声人勿近 Chantlight"
+            image.accessibilityDescription = L("声人勿近", "Chantlight")
             statusItem.button?.image = image
         }
     }
@@ -1315,24 +1342,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let status: String
         if paused {
-            status = "已暂停检测"
+            status = L("已暂停检测", "Detection paused")
         } else if dismissed {
-            status = "本次光效已关闭，下次语音恢复"
+            status = L("本次光效已关闭，下次语音恢复", "Dismissed for this session")
         } else if !users.isEmpty {
-            let names = Array(Set(users.map(\.displayName))).sorted().joined(separator: "、")
-            status = "正在使用麦克风：\(names)"
+            let names = Array(Set(users.map(\.displayName))).sorted().joined(separator: L("、", ", "))
+            status = L("正在使用麦克风：\(names)", "Microphone in use: \(names)")
         } else if overlay.isVisible {
-            status = "麦克风刚关闭，光效保持中"
+            status = L("麦克风刚关闭，光效保持中", "Mic just closed, holding the glow")
         } else {
-            status = "麦克风未使用"
+            status = L("麦克风未使用", "Microphone not in use")
         }
         menu.addItem(header(status))
         if overlay.isVisible {
-            menu.addItem(item("立即关闭光效", #selector(dismiss)))
+            menu.addItem(item(L("立即关闭光效", "Dismiss Now"), #selector(dismiss)))
         }
         menu.addItem(.separator())
 
-        menu.addItem(item("预览（5 秒）", #selector(preview)))
+        menu.addItem(item(L("预览（5 秒）", "Preview (5 s)"), #selector(preview)))
 
         // 主题
         let themeMenu = NSMenu()
@@ -1343,15 +1370,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             themeMenu.addItem(entry)
         }
         themeMenu.addItem(.separator())
-        let randomTheme = item("每次语音随机一个", #selector(pickTheme(_:)))
+        let randomTheme = item(L("每次语音随机一个", "Random Each Session"), #selector(pickTheme(_:)))
         randomTheme.representedObject = "random"
         randomTheme.state = themeID == "random" ? .on : .off
         themeMenu.addItem(randomTheme)
-        menu.addItem(submenu("主题", themeMenu))
+        menu.addItem(submenu(L("主题", "Theme"), themeMenu))
 
         // 提示语
         let captionMenu = NSMenu()
-        let randomCaption = item("随机（跟随主题）", #selector(pickRandomCaption))
+        let randomCaption = item(L("随机（跟随主题）", "Random (Follow Theme)"), #selector(pickRandomCaption))
         randomCaption.state = captionMode == "random" ? .on : .off
         captionMenu.addItem(randomCaption)
         for theme in themes {
@@ -1366,22 +1393,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         captionMenu.addItem(.separator())
         let isCustom = captionMode == "fixed" && !themes.contains { $0.captions.contains(captionText) }
-        let custom = item(isCustom ? "自定义：\(captionText)" : "自定义…", #selector(customCaption))
+        let custom = item(isCustom ? L("自定义：\(captionText)", "Custom: \(captionText)") : L("自定义…", "Custom…"), #selector(customCaption))
         custom.state = isCustom ? .on : .off
         captionMenu.addItem(custom)
-        let none = item("不显示提示语", #selector(hideCaption))
+        let none = item(L("不显示提示语", "No Caption"), #selector(hideCaption))
         none.state = captionMode == "none" ? .on : .off
         captionMenu.addItem(none)
-        menu.addItem(submenu("提示语", captionMenu))
+        menu.addItem(submenu(L("提示语", "Caption"), captionMenu))
 
         let positionMenu = NSMenu()
-        for (title, bottom) in [("屏幕顶部", false), ("屏幕底部", true)] {
+        for (title, bottom) in [(L("屏幕顶部", "Top of Screen"), false), (L("屏幕底部", "Bottom of Screen"), true)] {
             let entry = item(title, #selector(pickPosition(_:)))
             entry.tag = bottom ? 1 : 0
             entry.state = captionAtBottom == bottom ? .on : .off
             positionMenu.addItem(entry)
         }
-        menu.addItem(submenu("提示语位置", positionMenu))
+        menu.addItem(submenu(L("提示语位置", "Caption Position"), positionMenu))
 
         let sizeMenu = NSMenu()
         for (i, option) in captionSizes.enumerated() {
@@ -1390,7 +1417,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             entry.state = i == captionSizeIndex ? .on : .off
             sizeMenu.addItem(entry)
         }
-        menu.addItem(submenu("提示语大小", sizeMenu))
+        menu.addItem(submenu(L("提示语大小", "Caption Size"), sizeMenu))
 
         let intensityMenu = NSMenu()
         for (i, option) in intensities.enumerated() {
@@ -1399,28 +1426,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             entry.state = i == intensityIndex ? .on : .off
             intensityMenu.addItem(entry)
         }
-        menu.addItem(submenu("光效强度", intensityMenu))
+        menu.addItem(submenu(L("光效强度", "Glow Intensity"), intensityMenu))
 
         let holdMenu = NSMenu()
         for seconds in holdOptions {
-            let entry = item(seconds == 0 ? "立即消失" : "\(seconds) 秒", #selector(pickHold(_:)))
+            let entry = item(seconds == 0 ? L("立即消失", "Off Immediately") : L("\(seconds) 秒", "\(seconds) s"), #selector(pickHold(_:)))
             entry.tag = seconds
             entry.state = seconds == holdSeconds ? .on : .off
             holdMenu.addItem(entry)
         }
-        menu.addItem(submenu("麦克风关闭后保持", holdMenu))
+        menu.addItem(submenu(L("麦克风关闭后保持", "Hold After Mic Closes"), holdMenu))
 
         menu.addItem(.separator())
-        let pauseItem = item("暂停检测", #selector(togglePause))
+        let pauseItem = item(L("暂停检测", "Pause Detection"), #selector(togglePause))
         pauseItem.state = paused ? .on : .off
         menu.addItem(pauseItem)
 
-        let loginItem = item("登录时自动启动", #selector(toggleLogin))
+        let loginItem = item(L("登录时自动启动", "Launch at Login"), #selector(toggleLogin))
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(loginItem)
 
         menu.addItem(.separator())
-        menu.addItem(item("退出声人勿近", #selector(quit)))
+        menu.addItem(item(L("退出声人勿近", "Quit Chantlight"), #selector(quit)))
     }
 
     private func item(_ title: String, _ action: Selector) -> NSMenuItem {
@@ -1494,14 +1521,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func customCaption() {
         let alert = NSAlert()
-        alert.messageText = "自定义提示语"
-        alert.informativeText = "建议 12 个字以内，路过的人一眼能看完。"
+        alert.messageText = L("自定义提示语", "Custom Caption")
+        alert.informativeText = L("建议 12 个字以内，路过的人一眼能看完。", "Keep it under about 24 characters so a passer-by can read it at a glance.")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         field.stringValue = captionMode == "fixed" ? captionText : ""
-        field.placeholderString = "例如：正在许愿"
+        field.placeholderString = L("例如：正在许愿", "For example: Making a wish")
         alert.accessoryView = field
-        alert.addButton(withTitle: "好")
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: L("好", "OK"))
+        alert.addButton(withTitle: L("取消", "Cancel"))
         alert.window.initialFirstResponder = field
         NSApp.activate(ignoringOtherApps: true)
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -1546,8 +1573,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         } catch {
             let alert = NSAlert()
-            alert.messageText = "无法更改登录启动设置"
-            alert.informativeText = "请先把「声人勿近」（Chantlight）拖到「应用程序」文件夹再试。\n\n\(error.localizedDescription)"
+            alert.messageText = L("无法更改登录启动设置", "Could not change the launch-at-login setting")
+            alert.informativeText = L("请先把「声人勿近」（Chantlight）拖到「应用程序」文件夹再试。", "Move Chantlight into the Applications folder and try again.") + "\n\n\(error.localizedDescription)"
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
         }
@@ -1729,10 +1756,10 @@ if CommandLine.arguments.contains("--status") {
     // 诊断模式：打印当前使用麦克风的进程后退出
     let all = MicMonitor.currentUsers(includeIgnored: true)
     if all.isEmpty {
-        print("麦克风未使用")
+        print(L("麦克风未使用", "Microphone not in use"))
     } else {
         for user in all {
-            let ignored = MicMonitor.ignoredBundleIDs.contains(user.bundleID) ? "（已忽略）" : ""
+            let ignored = MicMonitor.ignoredBundleIDs.contains(user.bundleID) ? L("（已忽略）", " (ignored)") : ""
             print("pid=\(user.pid) bundle=\(user.bundleID) name=\(user.displayName)\(ignored)")
         }
     }
@@ -1748,7 +1775,7 @@ if let path = argument(after: "--snapshot") {
     let view = GlowView(frame: NSRect(origin: .zero, size: size))
     view.snapshotScale = scale
     view.configure(
-        Appearance(theme: theme, caption: theme.captions[0], thickness: 44,
+        Appearance(theme: theme, caption: argument(after: "--caption") ?? theme.captions[0], thickness: 44,
                    captionAtBottom: CommandLine.arguments.contains("--bottom"),
                    captionScale: CGFloat(Double(argument(after: "--scale") ?? "") ?? 2.0)),
         topInset: 25, bottomInset: 70)

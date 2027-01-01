@@ -21,6 +21,7 @@
 - 光效和提示语都只占屏幕边缘，鼠标可以穿透，不影响操作。
 - 任何应用使用麦克风都会触发（语音输入、会议、电话）。
 - 八套主题，提示语可以自定义。
+- 中英双语界面：中文系统显示中文，其他语言的系统显示英文，菜单和内置提示语都会跟着切换。
 - 需要 macOS 14 或更高版本，Apple 芯片和 Intel 芯片都支持。
 
 ## 主题
@@ -105,7 +106,8 @@ xattr -dr com.apple.quarantine /Applications/Chantlight.app
 | `--status` | 打印当前使用麦克风的进程 |
 | `--preview` | 启动后一直显示光效，用来调样式 |
 | `--dismiss` | 让正在运行的 Chantlight 关掉当前这一次光效 |
-| `--snapshot <png> [--theme <id>]` | 把某个主题渲染成一张图 |
+| `--lang zh` / `--lang en` | 这一次启动强制使用中文或英文界面 |
+| `--snapshot <png> [--theme <id>] [--caption <文字>]` | 把某个主题渲染成一张图 |
 
 ## 工作原理
 

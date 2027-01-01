@@ -8,7 +8,7 @@ A macOS menu-bar app that lights up the edges of your screen while your micropho
 
 ![The Arcane theme](previews/arcane.png)
 
-> **Language note:** the menu and the built-in captions are in Chinese. You can type your own caption in any language. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice".
+> The interface follows your system language: Chinese on a Chinese system, English everywhere else. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice". A few decorative glyphs inside the cockpit and alert panels stay in Chinese as part of the look.
 
 ## Why
 
@@ -29,16 +29,16 @@ More and more people talk to AI assistants instead of typing. In an open office 
 
 Each picture has a dark left half and a light right half, to show how the glow looks over both kinds of screen content.
 
-| Theme | Colours | Motion | Caption examples (translated) |
+| Theme | Colours | Motion | Caption examples |
 | --- | --- | --- | --- |
-| Arcane | Electric violet + cyan | Two streaks of light chase each other around the screen | Chanting · interrupt at your own risk |
-| Wish | Gold | Streaks plus sparkles drifting off the edges | Making a wish |
-| Cyber | Acid green + neon pink | Scrolling dashed data line plus streaks | Neural link active |
-| Boss Fight | Alert red + yellow | Scrolling hazard line, fast blink | Boss fight in progress · no party invites |
-| Cockpit | Warning orange + red + neon green | Honeycomb warning border; a warning panel with a condensed heavy serif headline, hazard stripes and an active-time counter | Sync rate 400% |
-| Title Card | Black + white | Black card with heavy white serif type, small line top left and large line bottom right | On a voice call · do not disturb |
-| Council | Amber + neon green | The motion on the left, three machines in the middle each showing their vote; the one still deliberating blinks | Voice session under deliberation |
-| Red Alert | Alarm red + black | Dense red honeycomb border; black type inside a stretched red hexagon with blinking side badges | Emergency · keep clear |
+| Arcane · Violet | Electric violet + cyan | Two streaks of light chase each other around the screen | Chanting · do not interrupt, Talking to the gods |
+| Wish · Gold | Gold | Streaks plus sparkles drifting off the edges | Making a wish, Rolling gacha · shh |
+| Cyber · Acid | Acid green + neon pink | Scrolling dashed data line plus streaks | Neural link active, Dialing the cyber oracle |
+| Boss Fight · Red | Alert red + yellow | Scrolling hazard line, fast blink | Boss fight · no invites, Ultimate charging |
+| Cockpit · Launch | Warning orange + red + neon green | Honeycomb warning border; a warning panel with a condensed heavy serif headline, hazard stripes and an active-time counter | Sync rate 400%, Berserk · keep clear |
+| Title Card · Mono | Black + white | Black card with heavy white serif type, small line top left and large line bottom right | On voice · do not disturb, Showdown · at the mic |
+| Council · Three Votes | Amber + neon green | The motion on the left, three machines in the middle each showing their vote; the one still undecided blinks | Voice in session, Consulting the oracle |
+| Red Alert · Hive | Alarm red + black | Dense red honeycomb border; black type inside a stretched red hexagon with blinking side badges | Voice alert issued, Emergency · keep clear |
 
 Static previews of each theme are in the `previews/` folder.
 
@@ -49,7 +49,7 @@ Static previews of each theme are in the `previews/` folder.
 1. Download `Chantlight.zip` from the [Releases](https://github.com/gakeez/Chantlight/releases) page, unzip it and drag `Chantlight.app` into the Applications folder.
 2. Open it. The first time, macOS says the developer cannot be verified, because the app is not notarised by Apple.
    Open System Settings → Privacy & Security, scroll to the bottom and click "Open Anyway". You only need to do this once.
-3. When the Chantlight icon (a rounded frame with three sound bars) appears in the menu bar, the app is running. Open the menu and tick 登录时自动启动 (Launch at login).
+3. When the Chantlight icon (a rounded frame with three sound bars) appears in the menu bar, the app is running. Open the menu and tick Launch at Login.
 
 You can replace step 2 with one command:
 
@@ -77,16 +77,16 @@ From left to right: idle, detection paused, and the icon while the glow is on in
 
 | Menu item | Meaning |
 | --- | --- |
-| 立即关闭光效 (Dismiss now) | Shown only while the glow is on. Turns off this session only; the next one triggers as usual |
-| 预览（5 秒）(Preview, 5 s) | Shows the current look |
-| 主题 (Theme) | Pick one of the eight themes, or a random one per session |
-| 提示语 (Caption) | Random from the theme, a fixed one, your own text, or none |
-| 提示语位置 (Caption position) | Top of the screen (below the menu bar) or bottom (above the Dock) |
-| 提示语大小 (Caption size) | Standard / Large / Extra large (default) / Huge. Pick a larger one for longer viewing distances |
-| 光效强度 (Glow intensity) | Soft / Standard / Bold. Controls the width of the glow |
-| 麦克风关闭后保持 (Hold after mic closes) | Off by default. Raise it if the glow flickers between turns of a back-and-forth conversation |
-| 暂停检测 (Pause detection) | Turns the app off temporarily |
-| 登录时自动启动 (Launch at login) | Starts the app when you log in |
+| Dismiss Now | Shown only while the glow is on. Turns off this session only; the next one triggers as usual |
+| Preview (5 s) | Shows the current look |
+| Theme | Pick one of the eight themes, or a random one per session |
+| Caption | Random from the theme, a fixed one, your own text, or none. Picking a caption from a theme also switches to that theme |
+| Caption Position | Top of the screen (below the menu bar) or bottom (above the Dock) |
+| Caption Size | Standard / Large / Extra large (default) / Huge. Pick a larger one for longer viewing distances |
+| Glow Intensity | Soft / Standard / Bold. Controls the width of the glow |
+| Hold After Mic Closes | Off by default. Raise it if the glow flickers between turns of a back-and-forth conversation |
+| Pause Detection | Turns the app off temporarily |
+| Launch at Login | Starts the app when you log in |
 
 The timer on the right of the caption shows how long the current session has lasted.
 
@@ -105,7 +105,8 @@ Other command-line flags:
 | `--status` | Prints the processes currently using the microphone |
 | `--preview` | Keeps the glow on after launch, for tuning the look |
 | `--dismiss` | Tells the running Chantlight to turn off the current glow |
-| `--snapshot <png> [--theme <id>]` | Renders a theme to an image. Theme ids: `arcane`, `wish`, `cyber`, `boss`, `plug`, `title`, `council`, `alarm` |
+| `--lang zh` / `--lang en` | Forces the interface language for this launch |
+| `--snapshot <png> [--theme <id>] [--caption <text>]` | Renders a theme to an image. Theme ids: `arcane`, `wish`, `cyber`, `boss`, `plug`, `title`, `council`, `alarm` |
 
 ## How it works
 
