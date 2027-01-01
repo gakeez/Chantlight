@@ -12,6 +12,10 @@
 
 ▶ [观看完整演示视频（50 秒）](https://x.com/gakeez1/status/2138852302777966930)
 
+### ⬇️ [下载最新版 Chantlight.zip](https://github.com/gakeez/Chantlight/releases/latest/download/Chantlight.zip)
+
+点上面的链接直接开始下载。macOS 14 及以上，Apple 芯片和 Intel 都支持，免费。[安装步骤见下方](#安装)，[查看所有版本和更新说明](https://github.com/gakeez/Chantlight/releases/latest)。
+
 ## 为什么做这个
 
 越来越多人用语音代替打字和 AI 对话。办公室里大家说话声音很小，别人要走到身边才发现你在语音，一开口就把你打断了。系统自带的提示只有菜单栏上一个小橙点，几米外根本看不见。Chantlight 把这个状态放大到整块屏幕的边缘。
@@ -57,12 +61,13 @@
 
 ### 下载安装包
 
-1. 在 Releases 页面下载 `Chantlight.zip`，解压后把 `Chantlight.app` 拖到「应用程序」文件夹。
-2. 双击打开。第一次会提示"无法验证开发者"，这是因为它没有经过 Apple 公证。
+1. **[点这里下载 Chantlight.zip](https://github.com/gakeez/Chantlight/releases/latest/download/Chantlight.zip)**（始终是最新版；也可以到[发布页面](https://github.com/gakeez/Chantlight/releases/latest)查看更新说明）。
+2. 双击解压，把 `Chantlight.app` 拖到「应用程序」文件夹。
+3. 双击打开。第一次会提示"无法验证开发者"，这是因为它没有经过 Apple 公证。
    打开「系统设置 → 隐私与安全性」，在页面底部点击「仍要打开」。只需要做这一次。
-3. 菜单栏出现 Chantlight 图标（一个圆角框里三根音波条）就表示在运行。点开菜单，勾选「登录时自动启动」。
+4. 菜单栏出现 Chantlight 图标（一个圆角框里三根音波条）就表示在运行。点开菜单，勾选「登录时自动启动」。
 
-也可以用一条命令代替第 2 步：
+也可以用一条命令代替第 3 步：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Chantlight.app

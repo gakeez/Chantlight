@@ -10,6 +10,10 @@ A macOS menu-bar app that lights up the edges of your screen while your micropho
 
 ▶ [Watch the full demo video (50 s, in Chinese)](https://x.com/gakeez1/status/2138852302777966930)
 
+### ⬇️ [Download the latest Chantlight.zip](https://github.com/gakeez/Chantlight/releases/latest/download/Chantlight.zip)
+
+The link above starts the download right away. macOS 14 or later, Apple silicon and Intel, free. See the [install steps](#install) below, or [all versions and release notes](https://github.com/gakeez/Chantlight/releases/latest).
+
 > The interface follows your system language (Chinese on a Chinese system, English everywhere else), and you can switch it any time from the 语言 / Language menu. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice". A few decorative glyphs inside the cockpit and alert panels stay in Chinese as part of the look.
 
 ## Why
@@ -56,12 +60,13 @@ Single-image previews of the first eight themes are in the `previews/` folder.
 
 ### Download
 
-1. Download `Chantlight.zip` from the [Releases](https://github.com/gakeez/Chantlight/releases) page, unzip it and drag `Chantlight.app` into the Applications folder.
-2. Open it. The first time, macOS says the developer cannot be verified, because the app is not notarised by Apple.
+1. **[Download Chantlight.zip](https://github.com/gakeez/Chantlight/releases/latest/download/Chantlight.zip)** (always the latest version; release notes are on the [releases page](https://github.com/gakeez/Chantlight/releases/latest)).
+2. Double-click to unzip, then drag `Chantlight.app` into the Applications folder.
+3. Open it. The first time, macOS says the developer cannot be verified, because the app is not notarised by Apple.
    Open System Settings → Privacy & Security, scroll to the bottom and click "Open Anyway". You only need to do this once.
-3. When the Chantlight icon (a rounded frame with three sound bars) appears in the menu bar, the app is running. Open the menu and tick Launch at Login.
+4. When the Chantlight icon (a rounded frame with three sound bars) appears in the menu bar, the app is running. Open the menu and tick Launch at Login.
 
-You can replace step 2 with one command:
+You can replace step 3 with one command:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Chantlight.app
