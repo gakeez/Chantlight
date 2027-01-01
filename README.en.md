@@ -6,11 +6,11 @@
 
 A macOS menu-bar app that lights up the edges of your screen while your microphone is in use, and shows a short caption at the top (for example "Chanting · interrupt at your own risk"), so people walking by know you are talking to your computer and should not interrupt.
 
-[![A tour of the eight themes. Click to watch the full video](previews/demo.gif)](https://x.com/gakeez1/status/2138852302777966930)
+[![A tour of the eight themes. Click to watch the full video](previews/demo-en.gif)](https://x.com/gakeez1/status/2138852302777966930)
 
 ▶ [Watch the full demo video (50 s, in Chinese)](https://x.com/gakeez1/status/2138852302777966930)
 
-> The interface follows your system language: Chinese on a Chinese system, English everywhere else. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice". A few decorative glyphs inside the cockpit and alert panels stay in Chinese as part of the look.
+> The interface follows your system language (Chinese on a Chinese system, English everywhere else), and you can switch it any time from the 语言 / Language menu. The Chinese name 声人勿近 is a pun on "strangers, keep away", with "stranger" swapped for "voice". A few decorative glyphs inside the cockpit and alert panels stay in Chinese as part of the look.
 
 ## Why
 
@@ -27,7 +27,7 @@ More and more people talk to AI assistants instead of typing. In an open office 
 
 ## Themes
 
-![All eight themes](previews/themes.png)
+![All eight themes](previews/themes-en.png)
 
 Each picture has a dark left half and a light right half, to show how the glow looks over both kinds of screen content.
 
@@ -88,6 +88,7 @@ From left to right: idle, detection paused, and the icon while the glow is on in
 | Glow Intensity | Soft / Standard / Bold. Controls the width of the glow |
 | Hold After Mic Closes | Off by default. Raise it if the glow flickers between turns of a back-and-forth conversation |
 | Pause Detection | Turns the app off temporarily |
+| 语言 / Language | Follow System, 中文 or English. Takes effect immediately; a fixed built-in caption is swapped for its counterpart in the new language |
 | Launch at Login | Starts the app when you log in |
 
 The timer on the right of the caption shows how long the current session has lasted.

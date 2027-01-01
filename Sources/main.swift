@@ -99,13 +99,19 @@ func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
         alpha: alpha)
 }
 
-/// 界面语言：系统首选语言是中文就用中文，否则用英文。可以用 --lang zh / --lang en 强制指定（调试用）。
-let isChinese: Bool = {
+/// 界面语言的来源，按优先级：命令行 --lang zh / --lang en（只对这一次启动有效）、
+/// 菜单里选的语言（存在设置项 language 里）、系统首选语言（中文用中文，其余用英文）。
+func resolveIsChinese() -> Bool {
     if let i = CommandLine.arguments.firstIndex(of: "--lang"), CommandLine.arguments.count > i + 1 {
         return CommandLine.arguments[i + 1].hasPrefix("zh")
     }
+    if let chosen = UserDefaults.standard.string(forKey: "language") {
+        return chosen == "zh"
+    }
     return (Locale.preferredLanguages.first ?? "zh").hasPrefix("zh")
-}()
+}
+
+var isChinese = resolveIsChinese()
 
 /// 按界面语言二选一
 func L(_ zh: String, _ en: String) -> String { isChinese ? zh : en }
@@ -128,7 +134,8 @@ struct Theme {
     var layout = "capsule"    // 提示语面板的排版：capsule / cockpit / title / council / alarm
 }
 
-let themes: [Theme] = [
+/// 主题名和提示语跟界面语言走，所以切换语言后要重新生成一遍
+func makeThemes() -> [Theme] { [
     Theme(
         id: "arcane", name: L("咏唱 · 紫电", "Arcane · Violet"),
         primary: rgb(0x8B5CFF), secondary: rgb(0x3DF5FF),
@@ -197,7 +204,9 @@ let themes: [Theme] = [
             ? ["语音警报发令", "非常事态 · 请勿靠近", "全员一级战斗准备", "通话中 · 禁止接触"]
             : ["Voice alert issued", "Emergency · keep clear", "All hands · battle stations", "On a call · no contact"],
         hexEdge: true, hexDense: true, layout: "alarm"),
-]
+] }
+
+var themes = makeThemes()
 
 struct Appearance {
     var theme: Theme = themes[0]
@@ -1221,13 +1230,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var sessionCaption: String?
     private let forcePreview = CommandLine.arguments.contains("--preview")
 
-    private let intensities: [(title: String, thickness: CGFloat)] = [
+    private var intensities: [(title: String, thickness: CGFloat)] { [
         (L("柔和", "Soft"), 26), (L("标准", "Standard"), 44), (L("醒目", "Bold"), 72),
-    ]
+    ] }
     private let holdOptions: [Int] = [0, 3, 10, 20, 30, 60]
-    private let captionSizes: [(title: String, scale: CGFloat)] = [
+    private var captionSizes: [(title: String, scale: CGFloat)] { [
         (L("标准", "Standard"), 1.0), (L("大", "Large"), 1.5), (L("特大", "Extra large"), 2.0), (L("巨大", "Huge"), 2.6),
-    ]
+    ] }
 
     private var intensityIndex: Int {
         get { min(max(defaults.integer(forKey: "intensity"), 0), intensities.count - 1) }
@@ -1442,6 +1451,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         pauseItem.state = paused ? .on : .off
         menu.addItem(pauseItem)
 
+        // 语言：标题两种语言都写上，换错了也能找回来
+        let languageMenu = NSMenu()
+        let chosenLanguage = defaults.string(forKey: "language") ?? "system"
+        for (title, code) in [(L("跟随系统", "Follow System"), "system"), ("中文", "zh"), ("English", "en")] {
+            let entry = item(title, #selector(pickLanguage(_:)))
+            entry.representedObject = code
+            entry.state = code == chosenLanguage ? .on : .off
+            languageMenu.addItem(entry)
+        }
+        menu.addItem(submenu("语言 / Language", languageMenu))
+
         let loginItem = item(L("登录时自动启动", "Launch at Login"), #selector(toggleLogin))
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(loginItem)
@@ -1496,6 +1516,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
            let owner = themes.first(where: { $0.captions.contains(captionText) }), owner.id != themeID {
             captionMode = "random"
         }
+        applyAndPreview()
+    }
+
+    @objc private func pickLanguage(_ sender: NSMenuItem) {
+        let code = sender.representedObject as? String ?? "system"
+        if code == "system" {
+            defaults.removeObject(forKey: "language")
+        } else {
+            defaults.set(code, forKey: "language")
+        }
+        let oldThemes = themes
+        isChinese = resolveIsChinese()
+        themes = makeThemes()
+        // 固定的内置提示语换成新语言里对应的那一句；自己写的自定义提示语不动
+        if captionMode == "fixed" {
+            for (t, theme) in oldThemes.enumerated() {
+                if let c = theme.captions.firstIndex(of: captionText) {
+                    captionText = themes[t].captions[c]
+                    break
+                }
+            }
+        }
+        iconKey = ""
         applyAndPreview()
     }
 
