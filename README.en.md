@@ -97,6 +97,8 @@ From left to right: idle, detection paused, and the icon while the glow is on (s
 | Theme | Pick one of the sixteen themes, or a random one per session |
 | Caption | Random from the theme, a fixed one, your own text, or none. Picking a caption from a theme also switches to that theme |
 | Caption Position | Top of the screen (below the menu bar) or bottom (above the Dock) |
+| Show On | All screens, the main screen only, or one specific screen when several are connected. If the chosen screen is unplugged, the glow goes back to all screens |
+| Hide from Screen Sharing and Recording | On by default: the glow shows on your own screen but stays out of screen sharing, recordings and screenshots. Turn it off when you want to record the glow |
 | Caption Size | Standard / Large / Extra large (default) / Huge. Pick a larger one for longer viewing distances |
 | Glow Intensity | Soft / Standard / Bold. Controls the width of the glow |
 | Hold After Mic Closes | Off by default. Raise it if the glow flickers between turns of a back-and-forth conversation |

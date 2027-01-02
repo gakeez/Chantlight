@@ -1697,6 +1697,27 @@ final class OverlayController {
 
     @objc private func screensChanged() { rebuild() }
 
+    /// 设置（显示在哪块屏幕、共享时是否隐藏）改动后重建窗口
+    func reload() { rebuild() }
+
+    /// 显示器的持久标识：重启、重新插拔后不变
+    static func identifier(of screen: NSScreen) -> String {
+        guard let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber,
+              let uuid = CGDisplayCreateUUIDFromDisplayID(number.uint32Value)?.takeRetainedValue()
+        else { return screen.localizedName }
+        return CFUUIDCreateString(nil, uuid) as String
+    }
+
+    /// 按设置项 glowScreen 选出要亮的屏幕："all" 全部、"main" 带菜单栏的主屏幕、其余是某块显示器的标识。
+    /// 选中的那块不在（比如拔掉了）就退回全部，不能让光效消失。
+    static func targetScreens() -> [NSScreen] {
+        let all = NSScreen.screens
+        let choice = UserDefaults.standard.string(forKey: "glowScreen") ?? "all"
+        if choice == "main", let first = all.first { return [first] }
+        if choice != "all", let match = all.first(where: { identifier(of: $0) == choice }) { return [match] }
+        return all
+    }
+
     func configure(_ config: Appearance) {
         self.config = config
         for (window, screen) in windows { apply(to: window, screen: screen) }
@@ -1716,7 +1737,9 @@ final class OverlayController {
 
     private func rebuild() {
         windows.forEach { $0.window.orderOut(nil) }
-        windows = NSScreen.screens.map { screen in
+        // 默认不让光效进入屏幕共享、录屏和截图（自己屏幕上照常显示）
+        let hidden = UserDefaults.standard.object(forKey: "hideFromCapture") as? Bool ?? true
+        windows = Self.targetScreens().map { screen in
             let window = NSWindow(
                 contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
             window.setFrame(screen.frame, display: false)
@@ -1727,6 +1750,7 @@ final class OverlayController {
             window.isReleasedWhenClosed = false
             window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.screenSaverWindow)))
             window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+            window.sharingType = hidden ? .none : .readOnly
             window.alphaValue = 0
             window.contentView = GlowView(frame: NSRect(origin: .zero, size: screen.frame.size))
             apply(to: window, screen: screen)
@@ -1979,6 +2003,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(submenu(L("提示语位置", "Caption Position"), positionMenu))
 
+        // 显示在哪块屏幕
+        let screenMenu = NSMenu()
+        let screenChoice = defaults.string(forKey: "glowScreen") ?? "all"
+        let screens = NSScreen.screens
+        let known = screens.map { OverlayController.identifier(of: $0) }
+        // 选过的那块屏幕现在不在：实际退回了全部屏幕，菜单也照实打勾
+        let effective = screenChoice == "all" || screenChoice == "main" || known.contains(screenChoice) ? screenChoice : "all"
+        for (title, code) in [(L("所有屏幕", "All Screens"), "all"), (L("仅主屏幕（有菜单栏的那块）", "Main Screen Only (with the menu bar)"), "main")] {
+            let entry = item(title, #selector(pickScreen(_:)))
+            entry.representedObject = code
+            entry.state = effective == code ? .on : .off
+            screenMenu.addItem(entry)
+        }
+        if screens.count > 1 {
+            screenMenu.addItem(.separator())
+            for (i, screen) in screens.enumerated() {
+                let entry = item(L("仅 \(screen.localizedName)", "\(screen.localizedName) Only"), #selector(pickScreen(_:)))
+                entry.representedObject = known[i]
+                entry.state = effective == known[i] ? .on : .off
+                screenMenu.addItem(entry)
+            }
+        }
+        menu.addItem(submenu(L("显示屏幕", "Show On"), screenMenu))
+
+        let hideItem = item(L("屏幕共享和录屏时隐藏", "Hide from Screen Sharing and Recording"), #selector(toggleHideFromCapture))
+        hideItem.state = (defaults.object(forKey: "hideFromCapture") as? Bool ?? true) ? .on : .off
+        menu.addItem(hideItem)
+
         let sizeMenu = NSMenu()
         for (i, option) in captionSizes.enumerated() {
             let entry = item(option.title, #selector(pickCaptionSize(_:)))
@@ -2139,6 +2191,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard !text.isEmpty else { return }
         captionMode = "fixed"
         captionText = text
+        applyAndPreview()
+    }
+
+    @objc private func pickScreen(_ sender: NSMenuItem) {
+        defaults.set(sender.representedObject as? String ?? "all", forKey: "glowScreen")
+        overlay.reload()
+        applyAndPreview()
+    }
+
+    @objc private func toggleHideFromCapture() {
+        let current = defaults.object(forKey: "hideFromCapture") as? Bool ?? true
+        defaults.set(!current, forKey: "hideFromCapture")
+        overlay.reload()
         applyAndPreview()
     }
 
