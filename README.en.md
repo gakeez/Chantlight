@@ -4,6 +4,8 @@
 
 [中文](README.md) | **English**
 
+🌐 Website: [chantlight.com](https://chantlight.com/)
+
 A macOS menu-bar app that lights up the edges of your screen while your microphone is in use, and shows a short caption at the top (for example "Chanting · interrupt at your own risk"), so people walking by know you are talking to your computer and should not interrupt.
 
 [![A tour of the themes. Click to watch the full video](previews/demo-en.gif)](https://x.com/gakeez1/status/2138852302777966930)

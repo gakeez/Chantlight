@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chantlight v1.3</title>
+<link rel="stylesheet" href="poster.css">
+<body>
+<main>
+  <header><img width="32" height="32" src="../../previews/logo-app-icon.png" alt=""><strong></strong><span class="version">v1.3</span></header>
+  <h1></h1>
+  <section class="sharing">
+    <div class="comparison"></div>
+    <p></p>
+  </section>
+  <section class="displays">
+    <div class="pair"></div>
+    <p></p>
+  </section>
+  <footer><span></span><span>github.com/gakeez/Chantlight</span></footer>
+</main>
+<template id="screen">
+  <div class="screen">
+    <div class="workspace">
+      <div class="rail"><b></b><b></b><b></b><b></b></div>
+      <div class="blocks"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="light"><u></u><u></u><u></u><u></u></div>
+  </div>
+</template>
+<template id="pill">
+  <div class="pill"><div class="wave"><i></i><i></i><i></i><i></i><i></i></div><strong></strong><time>01:23</time></div>
+</template>
+<script>
+const params = new URLSearchParams(location.search);
+const en = params.get('lang') === 'en';
+const tall = params.get('layout') === 'portrait';
+document.documentElement.lang = en ? 'en' : 'zh-CN';
+document.body.className = tall ? 'portrait' : 'landscape';
+const copy = en ? {
+  app:'Chantlight', title:['Share your screen.', 'Keep the glow to yourself.'],
+  views:['Your screen', 'Audience view'], prompt:'Chanting · do not interrupt',
+  privacy:'Hidden by default in screen shares, recordings and screenshots.',
+  displays:'Choose all displays, the main one or a specific one.',
+  footer:'Free · Open source · macOS 14+'
+} : {
+  app:'声人勿近 Chantlight', title:['开会共享屏幕，','观众看不到你在咏唱了'],
+  views:['你看到的','观众看到的'], prompt:'咏唱中 · 打断会反噬',
+  privacy:'共享屏幕、录屏和截图时，默认隐藏光效和提示语',
+  displays:'可选所有屏幕、仅主屏幕，或指定一块屏幕',
+  footer:'免费 · 开源 · macOS 14+'
+};
+const $ = s => document.querySelector(s);
+$('header strong').textContent = copy.app;
+$('h1').append(copy.title[0], en && !tall ? ' ' : '');
+const accent = document.createElement('span');
+accent.textContent = copy.title[1];
+$('h1').append(accent);
+$('.sharing p').textContent = copy.privacy;
+$('.displays p').textContent = copy.displays;
+$('footer span').textContent = copy.footer;
+for (const small of [false,true]) {
+  for (const [i,label] of copy.views.entries()) {
+    const figure = document.createElement('figure');
+    const screen = $('#screen').content.firstElementChild.cloneNode(true);
+    if (!small) {
+      const caption = document.createElement('figcaption');
+      caption.textContent = label;
+      figure.append(caption);
+    }
+    if (i === 0) {
+      screen.classList.add('lit');
+      if (!small) {
+        const pill = $('#pill').content.firstElementChild.cloneNode(true);
+        pill.querySelector('strong').textContent = copy.prompt;
+        screen.append(pill);
+      }
+    }
+    figure.append(screen);
+    $(small ? '.pair' : '.comparison').append(figure);
+  }
+}
+</script>
+</body>
+</html>
